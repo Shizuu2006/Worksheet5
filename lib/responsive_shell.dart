@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'courses_page.dart';
+import 'identity.dart';
 import 'experiments/local_state_demo.dart';
 import 'home_page.dart';
 import 'profile_page.dart';
@@ -26,7 +27,17 @@ class _ResponsiveShellState extends State<ResponsiveShell> {
         final content = IndexedStack(index: _index, children: _pages);
         return Scaffold(
           appBar: AppBar(
-            title: const Text('Course Explorer'),
+            title: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('Course Explorer'),
+                Text(
+                  '$studentId - $studentName',
+                  style: TextStyle(fontSize: 12),
+                ),
+              ],
+            ),
             actions: [
               IconButton(
                 tooltip: 'Demo local state',
@@ -73,9 +84,18 @@ class _ResponsiveShellState extends State<ResponsiveShell> {
                   selectedIndex: _index,
                   onDestinationSelected: _select,
                   destinations: const [
-                    NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
-                    NavigationDestination(icon: Icon(Icons.school), label: 'Courses'),
-                    NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
+                    NavigationDestination(
+                      icon: Icon(Icons.home),
+                      label: 'Home',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.school),
+                      label: 'Courses',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.person),
+                      label: 'Profile',
+                    ),
                   ],
                 ),
         );
