@@ -54,5 +54,16 @@ Perbandingan dengan `setState()`:
 
 Saat state berubah di `toggleFavorite()`, pemanggilan `notifyListeners()` wajib dilakukan agar semua listener yang mendengarkan provider ini diberitahu untuk membangun ulang UI mereka. Pengujian unit pada `test/course_provider_test.dart` membuktikan bahwa listener terpanggil tepat 2 kali untuk 2 kali toggle dan data favorit tersimpan dengan benar.
 
+## Tahap 10 - CourseRepository
+
+`CourseRepository` menerima `CourseService` melalui constructor dan
+mengembalikan `Future<List<Course>>`. Repository mengubah setiap record JSON
+mentah menjadi model `Course` dan menolak record yang bukan object JSON.
+
+UI dan provider sebaiknya bergantung pada repository/model, bukan pada
+`rootBundle`, nama file asset, atau bentuk JSON. Dengan batas ini, sumber data
+dapat diganti (misalnya dari asset ke API) tanpa membuat widget dan state
+provider ikut mengetahui detail pemuatan atau parsing data.
+
 
 
