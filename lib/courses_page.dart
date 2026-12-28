@@ -4,6 +4,7 @@ import 'course_card.dart';
 import 'course_data.dart';
 import 'course_detail_page.dart';
 import 'identity.dart';
+import 'models/course.dart';
 
 class CoursesPage extends StatefulWidget {
   const CoursesPage({super.key});
@@ -22,17 +23,14 @@ class _CoursesPageState extends State<CoursesPage> {
     return 3;
   }
 
-  Future<void> _openDetail(
-    BuildContext context,
-    Map<String, dynamic> course,
-  ) async {
+  Future<void> _openDetail(BuildContext context, Course course) async {
     final result = await Navigator.push<bool>(
       context,
       MaterialPageRoute(builder: (_) => CourseDetailPage(course: course)),
     );
     if (result == true && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('${course['title']} dipilih sebagai favorite')),
+        SnackBar(content: Text('${course.title} dipilih sebagai favorite')),
       );
     }
   }

@@ -2,6 +2,7 @@
 
 import '../course_data.dart';
 import '../identity.dart';
+import '../models/course.dart';
 import 'lifting_state_demo.dart';
 
 class PropDrillingDemoPage extends StatefulWidget {
@@ -104,7 +105,7 @@ class _FavoriteSummary extends StatelessWidget {
 }
 
 class _CourseList extends StatelessWidget {
-  final List<Map<String, dynamic>> courses;
+  final List<Course> courses;
   final Set<String> favoriteCodes;
   final ValueChanged<String> onToggleFavorite;
 
@@ -121,7 +122,7 @@ class _CourseList extends StatelessWidget {
       itemCount: courses.length,
       itemBuilder: (context, index) {
         final course = courses[index];
-        final code = course['code'] as String;
+        final code = course.code;
         // Props diteruskan lagi ke level bawah (bagian berulang).
         return _CourseRow(
           course: course,
@@ -134,7 +135,7 @@ class _CourseList extends StatelessWidget {
 }
 
 class _CourseRow extends StatelessWidget {
-  final Map<String, dynamic> course;
+  final Course course;
   final bool isFavorite;
   final VoidCallback onFavoriteTap;
 
@@ -148,8 +149,8 @@ class _CourseRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: ListTile(
-        title: Text(course['title'] as String),
-        subtitle: Text(course['code'] as String),
+        title: Text(course.title),
+        subtitle: Text(course.code),
         trailing: IconButton(
           tooltip: isFavorite ? 'Hapus favorite' : 'Tambah favorite',
           onPressed: onFavoriteTap,

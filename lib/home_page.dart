@@ -129,8 +129,7 @@ class _HomePageState extends State<HomePage> {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    for (final c in courses)
-                      Chip(label: Text(c['code'] as String)),
+                    for (final c in courses) Chip(label: Text(c.code)),
                   ],
                 ),
               ],

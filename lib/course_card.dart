@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import 'models/course.dart';
+
 class CourseCard extends StatelessWidget {
-  final Map<String, dynamic> course;
+  final Course course;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
   final bool isFavorite;
@@ -33,14 +35,14 @@ class CourseCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      course['title'] as String,
+                      course.title,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const SizedBox(height: 4),
-                    Text(course['code'] as String),
-                    Text('${course['credits']} SKS - ${course['status']}'),
+                    Text(course.code),
+                    Text('${course.credits} SKS - ${course.status}'),
                   ],
                 ),
               ),

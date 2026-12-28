@@ -33,14 +33,12 @@ class ChangeNotifierDemoPage extends StatelessWidget {
           const SizedBox(height: 16),
           for (final course in courses)
             SwitchListTile(
-              title: Text(course['title'] as String),
-              subtitle: Text(course['code'] as String),
-              value: favorites.isFavorite(course['code'] as String),
+              title: Text(course.title),
+              subtitle: Text(course.code),
+              value: favorites.isFavorite(course.code),
               onChanged: (_) {
                 // read performs the action without subscribing from a callback.
-                context.read<FavoritesProvider>().toggleFavorite(
-                  course['code'] as String,
-                );
+                context.read<FavoritesProvider>().toggleFavorite(course.code);
               },
             ),
           const SizedBox(height: 16),

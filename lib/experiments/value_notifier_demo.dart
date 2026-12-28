@@ -82,7 +82,7 @@ class _ValueNotifierDemoPageState extends State<ValueNotifierDemoPage> {
                 ValueListenableBuilder<Set<String>>(
                   valueListenable: favoriteCodes,
                   builder: (context, favorites, child) {
-                    final code = course['code'] as String;
+                    final code = course.code;
                     final isFavorite = favorites.contains(code);
                     return FilterChip(
                       label: Text(code),

@@ -73,8 +73,8 @@ class _LiftingStateDemoPageState extends State<LiftingStateDemoPage> {
               padding: const EdgeInsets.all(16),
               child: Text(
                 _isFavorite
-                    ? '${course['title']} ditandai sebagai favorite.'
-                    : '${course['title']} belum ditandai sebagai favorite.',
+                    ? '${course.title} ditandai sebagai favorite.'
+                    : '${course.title} belum ditandai sebagai favorite.',
               ),
             ),
           ),
