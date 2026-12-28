@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../course_data.dart';
 import '../identity.dart';
+import 'change_notifier_demo.dart';
 
 class ValueNotifierDemoPage extends StatefulWidget {
   const ValueNotifierDemoPage({super.key});
@@ -11,8 +12,6 @@ class ValueNotifierDemoPage extends StatefulWidget {
 }
 
 class _ValueNotifierDemoPageState extends State<ValueNotifierDemoPage> {
-  // Tahap 4: koleksi favorite disimpan di ValueNotifier, bukan di field State.
-  // Setiap perubahan harus mengassign Set baru agar listener menerima notifikasi.
   final ValueNotifier<Set<String>> favoriteCodes = ValueNotifier<Set<String>>(
     const <String>{},
   );
@@ -29,7 +28,6 @@ class _ValueNotifierDemoPageState extends State<ValueNotifierDemoPage> {
 
   @override
   void dispose() {
-    // ValueNotifier requires explicit disposal to remove listeners/resources.
     favoriteCodes.dispose();
     super.dispose();
   }
@@ -38,7 +36,21 @@ class _ValueNotifierDemoPageState extends State<ValueNotifierDemoPage> {
   Widget build(BuildContext context) {
     debugPrint('build: ValueNotifierDemoPage (parent)');
     return Scaffold(
-      appBar: AppBar(title: const Text('Tahap 4 - ValueNotifier')),
+      appBar: AppBar(
+        title: const Text('Tahap 4 - ValueNotifier'),
+        actions: [
+          IconButton(
+            tooltip: 'Demo ChangeNotifier',
+            icon: const Icon(Icons.notifications_active),
+            onPressed: () => Navigator.push<void>(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => const ChangeNotifierDemoPage(),
+              ),
+            ),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           const IdentityBanner(),
