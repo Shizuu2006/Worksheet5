@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../course_data.dart';
+import '../identity.dart';
 import 'lifting_state_demo.dart';
 
 class PropDrillingDemoPage extends StatefulWidget {
@@ -11,6 +12,7 @@ class PropDrillingDemoPage extends StatefulWidget {
 }
 
 class _PropDrillingDemoPageState extends State<PropDrillingDemoPage> {
+  // Tahap 2: 1 source of truth (favorites) disimpan di parent.
   final Set<String> _favoriteCodes = {};
 
   void _toggleFavorite(String code) {
@@ -41,6 +43,7 @@ class _PropDrillingDemoPageState extends State<PropDrillingDemoPage> {
       ),
       body: Column(
         children: [
+          const IdentityBanner(),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
             child: Column(
@@ -53,14 +56,16 @@ class _PropDrillingDemoPageState extends State<PropDrillingDemoPage> {
                 const SizedBox(height: 8),
                 const Text(
                   'Parent meneruskan favorites ke dua child: ringkasan dan '
-                  'daftar kursus. Daftar meneruskan nilainya ke setiap baris '
-                  'dan mengirim perubahan kembali melalui callback.',
+                  'daftar kursus. Daftar meneruskan nilai favorite dan callback '
+                  'ke setiap baris, sehingga props berulang di setiap level.',
                 ),
               ],
             ),
           ),
+          // Child 1: menerima state via constructor (prop drilling).
           _FavoriteSummary(favoriteCodes: _favoriteCodes),
           Expanded(
+            // Child 2: menerima state + callback via constructor (prop drilling).
             child: _CourseList(
               courses: courses,
               favoriteCodes: _favoriteCodes,
@@ -116,6 +121,7 @@ class _CourseList extends StatelessWidget {
       itemBuilder: (context, index) {
         final course = courses[index];
         final code = course['code'] as String;
+        // Props diteruskan lagi ke level bawah (bagian berulang).
         return _CourseRow(
           course: course,
           isFavorite: favoriteCodes.contains(code),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-const String studentName = 'I Kadek Agus Mertha Kusuma';
+const String studentName = 'Kusuma';
 const String studentId = '2415051054';
 
 class IdentityBanner extends StatelessWidget {

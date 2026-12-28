@@ -9,6 +9,7 @@ class ValueNotifierDemoPage extends StatefulWidget {
 }
 
 class _ValueNotifierDemoPageState extends State<ValueNotifierDemoPage> {
+  // Tahap 4: state sederhana disimpan di ValueNotifier, bukan field State.
   final ValueNotifier<int> favoriteCount = ValueNotifier<int>(0);
 
   @override
@@ -52,6 +53,15 @@ class _ValueNotifierDemoPageState extends State<ValueNotifierDemoPage> {
                 child: const Text('+ Tambah'),
               ),
             ],
+          ),
+          const SizedBox(height: 24),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 24),
+            child: Text(
+              'Bandingkan setState(): perubahan value hanya membangun ulang '
+              'ValueListenableBuilder, tidak seluruh parent seperti setState().',
+              textAlign: TextAlign.center,
+            ),
           ),
         ],
       ),

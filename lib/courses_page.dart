@@ -5,8 +5,15 @@ import 'course_data.dart';
 import 'course_detail_page.dart';
 import 'identity.dart';
 
-class CoursesPage extends StatelessWidget {
+class CoursesPage extends StatefulWidget {
   const CoursesPage({super.key});
+
+  @override
+  State<CoursesPage> createState() => _CoursesPageState();
+}
+
+class _CoursesPageState extends State<CoursesPage> {
+  bool _showCourses = true;
 
   int _columnsFor(double width) {
     if (width < 600) return 1;
@@ -15,7 +22,9 @@ class CoursesPage extends StatelessWidget {
   }
 
   Future<void> _openDetail(
-      BuildContext context, Map<String, dynamic> course) async {
+    BuildContext context,
+    Map<String, dynamic> course,
+  ) async {
     final result = await Navigator.push<bool>(
       context,
       MaterialPageRoute(builder: (_) => CourseDetailPage(course: course)),
@@ -32,28 +41,47 @@ class CoursesPage extends StatelessWidget {
     return Column(
       children: [
         const IdentityBanner(),
-        Expanded(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              return GridView.builder(
-                padding: const EdgeInsets.all(16),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: _columnsFor(constraints.maxWidth),
-                  crossAxisSpacing: 12,
-                  mainAxisSpacing: 12,
-                  mainAxisExtent: 150,
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          child: Row(
+            children: [
+              const Expanded(child: Text('Daftar mata kuliah')),
+              IconButton(
+                tooltip: _showCourses
+                    ? 'Sembunyikan daftar'
+                    : 'Tampilkan daftar',
+                onPressed: () => setState(() => _showCourses = !_showCourses),
+                icon: Icon(
+                  _showCourses ? Icons.expand_less : Icons.expand_more,
                 ),
-                itemCount: courses.length,
-                itemBuilder: (context, index) {
-                  final course = courses[index];
-                  return CourseCard(
-                    course: course,
-                    onTap: () => _openDetail(context, course),
-                  );
-                },
-              );
-            },
+              ),
+            ],
           ),
+        ),
+        Expanded(
+          child: _showCourses
+              ? LayoutBuilder(
+                  builder: (context, constraints) {
+                    return GridView.builder(
+                      padding: const EdgeInsets.all(16),
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: _columnsFor(constraints.maxWidth),
+                        crossAxisSpacing: 12,
+                        mainAxisSpacing: 12,
+                        mainAxisExtent: 150,
+                      ),
+                      itemCount: courses.length,
+                      itemBuilder: (context, index) {
+                        final course = courses[index];
+                        return CourseCard(
+                          course: course,
+                          onTap: () => _openDetail(context, course),
+                        );
+                      },
+                    );
+                  },
+                )
+              : const SizedBox.shrink(),
         ),
       ],
     );
