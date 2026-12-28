@@ -1,29 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../course_data.dart';
 import '../identity.dart';
 import '../providers/course_provider.dart';
 
-class ChangeNotifierDemoPage extends StatefulWidget {
+class ChangeNotifierDemoPage extends StatelessWidget {
   const ChangeNotifierDemoPage({super.key});
 
   @override
-  State<ChangeNotifierDemoPage> createState() => _ChangeNotifierDemoPageState();
-}
-
-class _ChangeNotifierDemoPageState extends State<ChangeNotifierDemoPage> {
-  final FavoritesProvider favorites = FavoritesProvider();
-
-  @override
-  void dispose() {
-    favorites.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final favorites = Provider.of<FavoritesProvider>(context, listen: false);
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Tahap 5 - ChangeNotifier')),
+      appBar: AppBar(title: const Text('Tahap 6 - Provider')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -63,8 +53,8 @@ class _ChangeNotifierDemoPageState extends State<ChangeNotifierDemoPage> {
             ),
           const SizedBox(height: 16),
           const Text(
-            'FavoritesProvider memanggil notifyListeners() setelah perubahan. '
-            'ListenableBuilder mendengarkan notifier tanpa package provider.',
+            'FavoritesProvider disediakan di app root. ListenableBuilder '
+            'mendengarkan perubahan notifier.',
           ),
         ],
       ),
