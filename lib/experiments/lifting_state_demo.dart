@@ -13,13 +13,15 @@ class LiftingStateDemoPage extends StatefulWidget {
 }
 
 class _LiftingStateDemoPageState extends State<LiftingStateDemoPage> {
-  // Shared by the card and switch within this demo route.
+  // State owner: the parent keeps the single source of truth.
   bool _isFavorite = false;
 
+  // Child callback: update the parent-owned value.
   void _setFavorite(bool value) {
     setState(() => _isFavorite = value);
   }
 
+  // Child callback: toggle the parent-owned value.
   void _toggleFavorite() {
     _setFavorite(!_isFavorite);
   }
@@ -56,12 +58,14 @@ class _LiftingStateDemoPageState extends State<LiftingStateDemoPage> {
             style: Theme.of(context).textTheme.bodyLarge,
           ),
           const SizedBox(height: 16),
+          // Child receives the value and sends changes through its callback.
           CourseCard(
             course: course,
             isFavorite: _isFavorite,
             onFavoriteTap: _toggleFavorite,
           ),
           const SizedBox(height: 12),
+          // Child receives the same value and a callback, with no local copy.
           _FavoriteSwitch(isFavorite: _isFavorite, onChanged: _setFavorite),
           const SizedBox(height: 16),
           Card(
@@ -87,6 +91,7 @@ class _LiftingStateDemoPageState extends State<LiftingStateDemoPage> {
 }
 
 class _FavoriteSwitch extends StatelessWidget {
+  // Child inputs owned and updated by the parent.
   final bool isFavorite;
   final ValueChanged<bool> onChanged;
 
