@@ -10,6 +10,7 @@ class LocalStateDemoPage extends StatefulWidget {
 }
 
 class _LocalStateDemoPageState extends State<LocalStateDemoPage> {
+  // Ephemeral values used only by this demo page.
   int _tapCount = 0;
   bool _showDetails = false;
 

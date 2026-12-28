@@ -13,6 +13,7 @@ class PropDrillingDemoPage extends StatefulWidget {
 
 class _PropDrillingDemoPageState extends State<PropDrillingDemoPage> {
   // Tahap 2: 1 source of truth (favorites) disimpan di parent.
+  // Shared only by the widgets in this demo route.
   final Set<String> _favoriteCodes = {};
 
   void _toggleFavorite(String code) {

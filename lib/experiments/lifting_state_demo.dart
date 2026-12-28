@@ -13,6 +13,7 @@ class LiftingStateDemoPage extends StatefulWidget {
 }
 
 class _LiftingStateDemoPageState extends State<LiftingStateDemoPage> {
+  // Shared by the card and switch within this demo route.
   bool _isFavorite = false;
 
   void _setFavorite(bool value) {
@@ -61,10 +62,7 @@ class _LiftingStateDemoPageState extends State<LiftingStateDemoPage> {
             onFavoriteTap: _toggleFavorite,
           ),
           const SizedBox(height: 12),
-          _FavoriteSwitch(
-            isFavorite: _isFavorite,
-            onChanged: _setFavorite,
-          ),
+          _FavoriteSwitch(isFavorite: _isFavorite, onChanged: _setFavorite),
           const SizedBox(height: 16),
           Card(
             child: Padding(
@@ -92,10 +90,7 @@ class _FavoriteSwitch extends StatelessWidget {
   final bool isFavorite;
   final ValueChanged<bool> onChanged;
 
-  const _FavoriteSwitch({
-    required this.isFavorite,
-    required this.onChanged,
-  });
+  const _FavoriteSwitch({required this.isFavorite, required this.onChanged});
 
   @override
   Widget build(BuildContext context) {

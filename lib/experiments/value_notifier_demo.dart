@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../identity.dart';
 
 class ValueNotifierDemoPage extends StatefulWidget {
@@ -10,6 +11,7 @@ class ValueNotifierDemoPage extends StatefulWidget {
 
 class _ValueNotifierDemoPageState extends State<ValueNotifierDemoPage> {
   // Tahap 4: state sederhana disimpan di ValueNotifier, bukan field State.
+  // Ephemeral counter observed by this route's ValueListenableBuilder.
   final ValueNotifier<int> favoriteCount = ValueNotifier<int>(0);
 
   @override

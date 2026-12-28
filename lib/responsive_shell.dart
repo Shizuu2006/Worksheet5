@@ -14,6 +14,7 @@ class ResponsiveShell extends StatefulWidget {
 }
 
 class _ResponsiveShellState extends State<ResponsiveShell> {
+  // Shared by the shell's responsive navigation controls.
   int _index = 0;
   final List<Widget> _pages = const [HomePage(), CoursesPage(), ProfilePage()];
 

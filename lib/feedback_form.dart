@@ -10,10 +10,13 @@ class FeedbackForm extends StatefulWidget {
 }
 
 class _FeedbackFormState extends State<FeedbackForm> {
+  // Local validation state for this form.
   final _formKey = GlobalKey<FormState>();
+  // Form input state is owned by this form only.
   final _nameCtrl = TextEditingController(text: studentName);
   final _nimCtrl = TextEditingController(text: studentId);
   final _commentCtrl = TextEditingController();
+  // Local submission state for this form.
   String? _result;
   bool _loading = false;
 
@@ -37,8 +40,14 @@ class _FeedbackFormState extends State<FeedbackForm> {
         title: const Text('Konfirmasi'),
         content: const Text('Kirim feedback sekarang?'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Batal')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Kirim')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Batal'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Kirim'),
+          ),
         ],
       ),
     );
@@ -50,7 +59,8 @@ class _FeedbackFormState extends State<FeedbackForm> {
 
     setState(() {
       _loading = false;
-      _result = '${_nameCtrl.text} (${_nimCtrl.text}): ${_commentCtrl.text.trim()}';
+      _result =
+          '${_nameCtrl.text} (${_nimCtrl.text}): ${_commentCtrl.text.trim()}';
     });
     ScaffoldMessenger.of(context)
         .showSnackBar(const SnackBar(content: Text('Data berhasil disimpan')));
@@ -88,8 +98,9 @@ class _FeedbackFormState extends State<FeedbackForm> {
               labelText: 'Komentar',
               border: OutlineInputBorder(),
             ),
-            validator: (v) =>
-                (v == null || v.trim().length < 5) ? 'Komentar minimal 5 karakter' : null,
+            validator: (v) => (v == null || v.trim().length < 5)
+                ? 'Komentar minimal 5 karakter'
+                : null,
           ),
           const SizedBox(height: 16),
           FilledButton(

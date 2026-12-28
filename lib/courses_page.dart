@@ -13,6 +13,7 @@ class CoursesPage extends StatefulWidget {
 }
 
 class _CoursesPageState extends State<CoursesPage> {
+  // Local visibility state for this course list.
   bool _showCourses = true;
 
   int _columnsFor(double width) {
