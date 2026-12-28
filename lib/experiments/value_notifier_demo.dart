@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../course_data.dart';
 import '../identity.dart';
 
 class ValueNotifierDemoPage extends StatefulWidget {
@@ -10,13 +11,26 @@ class ValueNotifierDemoPage extends StatefulWidget {
 }
 
 class _ValueNotifierDemoPageState extends State<ValueNotifierDemoPage> {
-  // Tahap 4: state sederhana disimpan di ValueNotifier, bukan field State.
-  // Ephemeral counter observed by this route's ValueListenableBuilder.
-  final ValueNotifier<int> favoriteCount = ValueNotifier<int>(0);
+  // Tahap 4: koleksi favorite disimpan di ValueNotifier, bukan di field State.
+  // Setiap perubahan harus mengassign Set baru agar listener menerima notifikasi.
+  final ValueNotifier<Set<String>> favoriteCodes = ValueNotifier<Set<String>>(
+    const <String>{},
+  );
+
+  void _toggleFavorite(String code) {
+    final next = Set<String>.of(favoriteCodes.value);
+    if (next.contains(code)) {
+      next.remove(code);
+    } else {
+      next.add(code);
+    }
+    favoriteCodes.value = next;
+  }
 
   @override
   void dispose() {
-    favoriteCount.dispose();
+    // ValueNotifier requires explicit disposal to remove listeners/resources.
+    favoriteCodes.dispose();
     super.dispose();
   }
 
@@ -29,31 +43,42 @@ class _ValueNotifierDemoPageState extends State<ValueNotifierDemoPage> {
         children: [
           const IdentityBanner(),
           const SizedBox(height: 24),
-          ValueListenableBuilder<int>(
-            valueListenable: favoriteCount,
+          ValueListenableBuilder<Set<String>>(
+            valueListenable: favoriteCodes,
             builder: (context, value, child) {
               debugPrint('build: ValueListenableBuilder -> $value');
-              return Text(
-                'Jumlah favorite: $value',
-                style: Theme.of(context).textTheme.headlineMedium,
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    'Jumlah favorite: ${value.length}',
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(value.isEmpty ? 'Belum ada favorite' : value.join(', ')),
+                ],
               );
             },
           ),
           const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 8,
             children: [
-              ElevatedButton(
-                onPressed: () {
-                  if (favoriteCount.value > 0) favoriteCount.value--;
-                },
-                child: const Text('- Kurangi'),
-              ),
-              const SizedBox(width: 12),
-              ElevatedButton(
-                onPressed: () => favoriteCount.value++,
-                child: const Text('+ Tambah'),
-              ),
+              for (final course in courses)
+                ValueListenableBuilder<Set<String>>(
+                  valueListenable: favoriteCodes,
+                  builder: (context, favorites, child) {
+                    final code = course['code'] as String;
+                    final isFavorite = favorites.contains(code);
+                    return FilterChip(
+                      label: Text(code),
+                      selected: isFavorite,
+                      onSelected: (_) => _toggleFavorite(code),
+                    );
+                  },
+                ),
             ],
           ),
           const SizedBox(height: 24),
