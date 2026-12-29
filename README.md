@@ -1,32 +1,102 @@
-# course_explorer
+# Course Explorer v2
 
-A new Flutter project.
+**Nama:** Kusuma
 
-## Getting Started
+**NIM:** 2415051054
 
-This project is a starting point for a Flutter application.
+## Deskripsi
 
-A few resources to get you started if this is your first Flutter project:
+Course Explorer v2 adalah aplikasi Flutter responsif untuk menampilkan daftar course, membuka detail course, menyimpan favorite lintas screen, dan menampilkan status pemuatan data. Aplikasi menerapkan state management, pemisahan model/data/business logic/UI, serta pola local/shared state.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Fitur
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Navigasi responsif dengan NavigationRail dan NavigationBar.
+- Daftar course dengan layout grid responsif.
+- Halaman detail course.
+- Favorite bersama lintas daftar, detail, dan halaman Favorites.
+- Badge jumlah favorite.
+- Tampilan awal kosong saat belum ada favorite.
+- Status asynchronous: initial, loading, success, dan error.
+- Tombol simulasi loading/error serta tombol Coba Lagi.
+- Identitas mahasiswa pada AppBar dan banner UI.
+- Eksperimen state management untuk pembelajaran Tahap 1-7.
 
-## Struktur Folder & Tanggung Jawab
+## Struktur Folder
 
-| Folder | Tanggung jawab singkat |
-|---|---|
-| `lib/models/` | Mendefinisikan model data/domain (`Course`) dan mapping dari JSON ke objek Dart. |
-| `lib/services/` | Memuat data mentah dari sumber eksternal/aset lokal (`rootBundle` + decode JSON) tanpa bergantung pada UI. |
-| `lib/repositories/` | Menjembatani service ke layer aplikasi dengan mengubah data mentah menjadi model yang siap dipakai provider/UI. |
-| `lib/providers/` | Mengelola state aplikasi (`ChangeNotifier`) seperti status loading/error/success, data course, dan favorites, lalu memberi notifikasi ke UI. |
-| `lib/screens/` | Menyusun halaman/layar aplikasi dan alur navigasi (Home, Courses, Detail, Favorites, Profile, shell responsif, lab). |
-| `lib/widgets/` | Komponen UI reusable/presentational (mis. `CourseCard`, `IdentityBanner`, form feedback) yang dipakai oleh screen. |
-| `lib/experiments/` | Halaman/demo eksperimen pembelajaran state (local/lifting/prop drilling/ValueNotifier/ChangeNotifier) yang terpisah dari fitur utama. |
-| `assets/` | Menyimpan aset statis aplikasi, termasuk data sumber course (`assets/data/courses.json`). |
+```text
+lib/
+├── main.dart
+├── course_data.dart
+├── models/
+│   └── course.dart
+├── services/
+│   └── course_service.dart
+├── repositories/
+│   └── course_repository.dart
+├── providers/
+│   └── course_provider.dart
+├── screens/
+│   ├── responsive_shell.dart
+│   ├── home_page.dart
+│   ├── courses_page.dart
+│   ├── course_detail_page.dart
+│   ├── favorites_page.dart
+│   ├── profile_page.dart
+│   └── lab.dart
+├── widgets/
+│   ├── course_card.dart
+│   ├── feedback_form.dart
+│   └── identity.dart
+└── experiments/
 
-**Ringkasan alur data:** UI (`screens/widgets`) -> `Provider` -> `Repository` -> `Service` -> `assets` (`rootBundle`/JSON).
+assets/
+└── data/
+    └── courses.json
+```
+
+Arah dependency: `screens/widgets -> providers -> repositories -> services`. Model `Course` dipakai bersama oleh lapisan yang membutuhkan data course.
+
+## Cara Menjalankan
+
+Pastikan Flutter SDK dan dependency sudah tersedia:
+
+```powershell
+flutter pub get
+flutter run -d windows
+```
+
+Untuk perangkat lain:
+
+```powershell
+flutter devices
+flutter run -d <device-id>
+```
+
+## Verifikasi
+
+```powershell
+flutter analyze
+flutter test
+flutter build windows
+```
+
+## Daftar Tahap Praktikum
+
+1. Tahap 0 - Review project dan environment.
+2. Tahap 1 - Identifikasi local dan shared state.
+3. Tahap 2 - Eksperimen prop drilling dengan `setState()`.
+4. Tahap 3 - Lifting state up dan single source of truth.
+5. Tahap 4 - State sederhana dengan `ValueNotifier`.
+6. Tahap 5 - `ChangeNotifier` dan `ListenableBuilder`.
+7. Tahap 6 - Integrasi package `provider` melalui `MultiProvider`.
+8. Tahap 7 - Penggunaan `context.watch()` dan `context.read()`.
+9. Tahap 8 - Model `Course` dan `Course.fromJson`.
+10. Tahap 9 - `CourseService` membaca JSON asset.
+11. Tahap 10 - `CourseRepository` dan dependency injection.
+12. Tahap 11 - Async state initial/loading/success/error.
+13. Tahap 12 - Refactor struktur `lib/`.
+14. Tahap 13 - Favorite shared lintas screen.
+15. Tahap 14 - Integrasi Course Explorer v2.
+16. Tahap 15 - Debugging lifecycle dan state.
+17. Tahap 16 - Audit arah dependency architecture.
+18. Tahap 17 - Dokumentasi final README.
