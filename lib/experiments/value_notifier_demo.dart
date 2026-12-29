@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../course_data.dart';
-import '../identity.dart';
+import '../widgets/identity.dart';
 import 'change_notifier_demo.dart';
 
 class ValueNotifierDemoPage extends StatefulWidget {

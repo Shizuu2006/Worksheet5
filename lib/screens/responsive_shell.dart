@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../experiments/local_state_demo.dart';
+import '../widgets/identity.dart';
 import 'courses_page.dart';
-import 'identity.dart';
-import 'experiments/local_state_demo.dart';
 import 'home_page.dart';
 import 'profile_page.dart';
 

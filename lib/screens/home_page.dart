@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'course_data.dart';
-import 'identity.dart';
+import '../course_data.dart';
+import '../widgets/identity.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});

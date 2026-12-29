@@ -1,7 +1,7 @@
 ﻿import 'package:flutter/material.dart';
 
 import '../course_data.dart';
-import '../identity.dart';
+import '../widgets/identity.dart';
 import '../models/course.dart';
 import 'lifting_state_demo.dart';
 

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'identity.dart';
-import 'models/course.dart';
+import '../models/course.dart';
+import '../widgets/identity.dart';
 
 class CourseDetailPage extends StatelessWidget {
   final Course course;

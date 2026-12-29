@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'identity.dart';
+import '../widgets/identity.dart';
 
 const _id = Text(
   '$studentId - $studentName',

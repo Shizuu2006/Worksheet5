@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'feedback_form.dart';
-import 'identity.dart';
+import '../widgets/feedback_form.dart';
+import '../widgets/identity.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'lab.dart';
 import 'providers/course_provider.dart';
 import 'repositories/course_repository.dart';
-import 'responsive_shell.dart';
+import 'screens/lab.dart';
+import 'screens/responsive_shell.dart';
 import 'services/course_service.dart';
 
 const bool useLab = false;
