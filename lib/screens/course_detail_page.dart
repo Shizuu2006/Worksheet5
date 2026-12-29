@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../models/course.dart';
+import '../providers/course_provider.dart';
 import '../widgets/identity.dart';
 
 class CourseDetailPage extends StatelessWidget {
@@ -10,6 +12,9 @@ class CourseDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final favorites = context.watch<FavoritesProvider>();
+    final isFavorite = favorites.isFavorite(course.code);
+
     return Scaffold(
       appBar: AppBar(title: Text(course.title)),
       body: SingleChildScrollView(
@@ -32,9 +37,13 @@ class CourseDetailPage extends StatelessWidget {
             const Text('NIM: $studentId'),
             const SizedBox(height: 24),
             FilledButton.icon(
-              onPressed: () => Navigator.pop(context, true),
-              icon: const Icon(Icons.favorite),
-              label: const Text('Pilih sebagai Favorite'),
+              onPressed: () {
+                context.read<FavoritesProvider>().toggleFavorite(course.code);
+              },
+              icon: Icon(isFavorite ? Icons.favorite : Icons.favorite_border),
+              label: Text(
+                isFavorite ? 'Hapus dari Favorite' : 'Pilih sebagai Favorite',
+              ),
             ),
           ],
         ),

@@ -92,8 +92,13 @@ class _CoursesPageState extends State<CoursesPage> {
               itemCount: provider.courses.length,
               itemBuilder: (context, index) {
                 final course = provider.courses[index];
+                final favorites = context.watch<FavoritesProvider>();
                 return CourseCard(
                   course: course,
+                  isFavorite: favorites.isFavorite(course.code),
+                  onFavoriteTap: () => context
+                      .read<FavoritesProvider>()
+                      .toggleFavorite(course.code),
                   onTap: () => _openDetail(context, course),
                 );
               },
