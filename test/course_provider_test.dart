@@ -2,7 +2,19 @@ import 'package:course_explorer/models/course.dart';
 import 'package:course_explorer/providers/course_provider.dart';
 import 'package:course_explorer/repositories/course_repository.dart';
 import 'package:course_explorer/services/course_service.dart';
+
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
+
+class _CompleterCourseRepository extends CourseRepository {
+  _CompleterCourseRepository(this.completer) : super(CourseService());
+
+  final Completer<List<Course>> completer;
+
+  @override
+  Future<List<Course>> loadCourses() => completer.future;
+}
 
 class _FakeCourseRepository extends CourseRepository {
   _FakeCourseRepository(this.result, {this.error}) : super(CourseService());
@@ -49,6 +61,21 @@ void main() {
     expect(provider.status, CourseStatus.success);
     expect(provider.courses, hasLength(1));
   });
+
+  test(
+    'async completion tidak notifyListeners setelah provider dispose',
+    () async {
+      final completer = Completer<List<Course>>();
+      final repository = _CompleterCourseRepository(completer);
+      final provider = CourseProvider(repository);
+
+      final loading = provider.loadCourses();
+      provider.dispose();
+      completer.complete(const []);
+
+      await expectLater(loading, completes);
+    },
+  );
 
   test('loadCourses mengubah status menjadi error saat gagal', () async {
     final provider = CourseProvider(

@@ -9,12 +9,15 @@ class CourseProvider extends ChangeNotifier {
   CourseProvider(this._repository);
 
   final CourseRepository _repository;
+  bool _disposed = false;
 
   CourseStatus status = CourseStatus.initial;
   List<Course> courses = const [];
   String? errorMessage;
 
   Future<void> loadCourses() async {
+    if (_disposed) return;
+
     status = CourseStatus.loading;
     errorMessage = null;
     notifyListeners();
@@ -23,13 +26,21 @@ class CourseProvider extends ChangeNotifier {
 
     try {
       courses = await _repository.loadCourses();
+      if (_disposed) return;
       status = CourseStatus.success;
     } catch (error) {
+      if (_disposed) return;
       courses = const [];
       status = CourseStatus.error;
       errorMessage = 'Gagal memuat course: $error';
     }
-    notifyListeners();
+    if (!_disposed) notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 
   void simulateLoading() {
