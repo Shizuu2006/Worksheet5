@@ -3,7 +3,9 @@ import 'package:provider/provider.dart';
 
 import 'lab.dart';
 import 'providers/course_provider.dart';
+import 'repositories/course_repository.dart';
 import 'responsive_shell.dart';
+import 'services/course_service.dart';
 
 const bool useLab = false;
 
@@ -15,7 +17,12 @@ class CourseExplorerApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: [ChangeNotifierProvider(create: (_) => FavoritesProvider())],
+      providers: [
+        ChangeNotifierProvider(create: (_) => FavoritesProvider()),
+        ChangeNotifierProvider(
+          create: (_) => CourseProvider(CourseRepository(CourseService())),
+        ),
+      ],
       child: MaterialApp(
         title: 'Course Explorer',
         debugShowCheckedModeBanner: false,

@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import 'course_card.dart';
-import 'course_data.dart';
 import 'course_detail_page.dart';
 import 'identity.dart';
 import 'models/course.dart';
+import 'providers/course_provider.dart';
 
 class CoursesPage extends StatefulWidget {
   const CoursesPage({super.key});
@@ -14,6 +15,15 @@ class CoursesPage extends StatefulWidget {
 }
 
 class _CoursesPageState extends State<CoursesPage> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      context.read<CourseProvider>().loadCourses();
+    });
+  }
+
   // Local visibility state for this course list.
   bool _showCourses = true;
 
@@ -21,6 +31,76 @@ class _CoursesPageState extends State<CoursesPage> {
     if (width < 600) return 1;
     if (width < 840) return 2;
     return 3;
+  }
+
+  Widget _buildCourseStatus(CourseProvider provider) {
+    switch (provider.status) {
+      case CourseStatus.initial:
+        return Center(
+          child: FilledButton.icon(
+            onPressed: () => provider.loadCourses(),
+            icon: const Icon(Icons.download),
+            label: const Text('Muat Course'),
+          ),
+        );
+      case CourseStatus.loading:
+        return const Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CircularProgressIndicator(),
+              SizedBox(height: 12),
+              Text('Memuat data course...'),
+            ],
+          ),
+        );
+      case CourseStatus.error:
+        return Center(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.error_outline, size: 48),
+                const SizedBox(height: 12),
+                Text(
+                  provider.errorMessage ?? 'Terjadi kesalahan.',
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 12),
+                FilledButton.icon(
+                  onPressed: () => provider.loadCourses(),
+                  icon: const Icon(Icons.refresh),
+                  label: const Text('Coba Lagi'),
+                ),
+              ],
+            ),
+          ),
+        );
+      case CourseStatus.success:
+        if (!_showCourses) return const SizedBox.shrink();
+        return LayoutBuilder(
+          builder: (context, constraints) {
+            return GridView.builder(
+              padding: const EdgeInsets.all(16),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: _columnsFor(constraints.maxWidth),
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+                mainAxisExtent: 150,
+              ),
+              itemCount: provider.courses.length,
+              itemBuilder: (context, index) {
+                final course = provider.courses[index];
+                return CourseCard(
+                  course: course,
+                  onTap: () => _openDetail(context, course),
+                );
+              },
+            );
+          },
+        );
+    }
   }
 
   Future<void> _openDetail(BuildContext context, Course course) async {
@@ -37,6 +117,8 @@ class _CoursesPageState extends State<CoursesPage> {
 
   @override
   Widget build(BuildContext context) {
+    final courseProvider = context.watch<CourseProvider>();
+
     return Column(
       children: [
         const IdentityBanner(),
@@ -57,31 +139,25 @@ class _CoursesPageState extends State<CoursesPage> {
             ],
           ),
         ),
-        Expanded(
-          child: _showCourses
-              ? LayoutBuilder(
-                  builder: (context, constraints) {
-                    return GridView.builder(
-                      padding: const EdgeInsets.all(16),
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: _columnsFor(constraints.maxWidth),
-                        crossAxisSpacing: 12,
-                        mainAxisSpacing: 12,
-                        mainAxisExtent: 150,
-                      ),
-                      itemCount: courses.length,
-                      itemBuilder: (context, index) {
-                        final course = courses[index];
-                        return CourseCard(
-                          course: course,
-                          onTap: () => _openDetail(context, course),
-                        );
-                      },
-                    );
-                  },
-                )
-              : const SizedBox.shrink(),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Wrap(
+            spacing: 8,
+            children: [
+              OutlinedButton(
+                onPressed: () =>
+                    context.read<CourseProvider>().simulateLoading(),
+                child: const Text('Simulasi Loading'),
+              ),
+              OutlinedButton(
+                onPressed: () => context.read<CourseProvider>().simulateError(),
+                child: const Text('Simulasi Error'),
+              ),
+            ],
+          ),
         ),
+        const SizedBox(height: 8),
+        Expanded(child: _buildCourseStatus(courseProvider)),
       ],
     );
   }
